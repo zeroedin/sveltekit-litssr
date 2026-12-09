@@ -1,16 +1,12 @@
 // Server-only entry point for the `virtual:lit-ssr` module.
 //
-// Import order is deliberate:
-//   1. `./lit-shims` installs `document`, `customElements`, etc. before any
-//      RHDS module evaluates (their controllers read `document` at import).
-//   2. The Lit SSR renderer.
-//   3. RHDS element registration, awaited so it is guaranteed to run after the
-//      shim regardless of bundler import order.
+// `lit-shims` installs the DOM shim and registers every RHDS element in one
+// static, ordered chain (see the comment there for why the order matters).
+// It must be the first import so both happen before the renderer or any page
+// module evaluates.
 import './lit-shims.js';
 import { LitElementRenderer } from '@lit-labs/ssr/lib/lit-element-renderer.js';
 import { renderCustomElement } from './render-custom-element.js';
-
-await import('../rhds/elements.js');
 
 // pfe-core's shim opts in through the deprecated global flag; use the supported
 // renderOptions API instead so Lit does not warn per element.

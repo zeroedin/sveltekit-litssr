@@ -40,7 +40,7 @@ src/
       hydrate.js              # defer-hydration removal / first update
       vite-lit-ssr.js         # virtual:lit-ssr (real on SSR, stub on client)
     server/
-      lit-shims.ts            # installs pfe-core's DOM shim once
+      lit-shims.ts            # DOM shim, then element registration (ordered)
       render-custom-element.ts
       render-lit-shadow.ts    # server-only DSD renderer
     rhds/elements.ts          # side-effect element registration
@@ -127,6 +127,16 @@ registry: `@lit-labs/ssr` 4.1.0's guard checks `globalThis.window`, which its ow
 shim leaves `undefined`. pfe-core stays external in `vite.config.ts` so Node
 resolves the real shim under the `node` condition instead of the no-op
 `import`/`default` target.
+
+`lit-shims.ts` then statically imports `rhds/elements.ts`, immediately after the
+shim. Both imports must stay static and in that order. Several element modules
+touch `document` at module-evaluation time (`rh-select` → pfe-core's
+`ComboboxController`), and Netlify's framework-function bundler flattens dynamic
+imports, hoisting their external imports above the importing module's static
+ones. A dynamic `await import('../rhds/elements.js')` therefore evaluated the
+elements before the shim and failed on Netlify with
+`ReferenceError: document is not defined`; the static chain survives that
+bundling.
 
 ### 3. Client hydration
 

@@ -1,0 +1,26 @@
+# dependencies
+node_modules
+
+# SvelteKit
+.svelte-kit
+build
+
+# Netlify
+.netlify
+
+# logs
+*.log
+logs
+
+# env
+.env
+.env.*
+!.env.example
+
+# misc
+.DS_Store
+.idea
+*.tsbuildinfo
+
+# Claude Code local settings
+.claude/settings.local.json

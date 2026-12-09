@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  # adapter-netlify writes static assets to build/ and server functions to
+  # .netlify/functions-internal/ (discovered automatically). NETLIFY is set by
+  # the build environment, which selects the Netlify adapter in vite.config.ts.
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "24"

@@ -1,0 +1,184 @@
+@import "@rhds/tokens/css/global.css";
+@import "@rhds/tokens/css/default-theme.css";
+
+@import "@rhds/elements/rh-table/rh-table-lightdom.css";
+@import "@rhds/elements/rh-cta/rh-cta-lightdom-shim.css";
+@import "@rhds/elements/rh-footer/rh-footer-lightdom.css";
+@import "@rhds/elements/rh-skeleton/rh-skeleton-lightdom.css";
+@import "@rhds/elements/rh-pagination/rh-pagination-lightdom.css";
+@import "@rhds/elements/rh-tile/rh-tile-lightdom.css";
+@import "@rhds/elements/rh-breadcrumb/rh-breadcrumb-lightdom.css";
+@import "@rhds/elements/rh-navigation-secondary/rh-navigation-secondary-lightdom.css";
+@import "@rhds/elements/rh-navigation-primary/rh-navigation-primary-lightdom.css";
+@import "@rhds/elements/rh-accordion/rh-accordion-lightdom-shim.css";
+@import "@rhds/elements/rh-code-block/rh-code-block-lightdom.css";
+@import "@rhds/elements/rh-select/rh-select-lightdom.css";
+@import "@rhds/elements/rh-skip-link/rh-skip-link-lightdom-shim.css";
+@import "@rhds/elements/rh-subnav/rh-subnav-lightdom.css";
+@import "@rhds/elements/rh-disclosure/rh-disclosure-lightdom-shim.css";
+@import "@rhds/elements/rh-announcement/rh-announcement-lightdom-shim.css";
+@import "@rhds/elements/rh-audio-player/rh-audio-player-lightdom.css";
+
+@import url("https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700&family=Red+Hat+Text:wght@400;500;700&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100vw;
+  margin: 0;
+  padding: 0;
+  font-family: "Red Hat Text", "RedHatText", sans-serif;
+  color-scheme: light dark;
+}
+
+body {
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--rh-color-surface);
+  color: var(--rh-color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#main-content {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Red Hat Display", "RedHatDisplay", sans-serif;
+}
+
+a {
+  color: inherit;
+}
+
+rh-blockquote {
+  margin: 0;
+}
+
+/* Page layout grid */
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--rh-space-2xl, 32px);
+  padding: var(--rh-space-2xl, 32px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--rh-space-lg, 16px);
+}
+
+/* Dashboard: auto-fit stats row */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--rh-space-lg, 16px);
+}
+
+/* Dashboard: 3-col summary row */
+.dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--rh-space-xl, 24px);
+}
+
+/* Product catalog: responsive card grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--rh-space-xl, 24px);
+}
+
+/* Product detail: sidebar layout */
+.detail-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--rh-space-2xl, 32px);
+}
+
+/* Settings: centered form column */
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 640px);
+  justify-content: center;
+  gap: var(--rh-space-xl, 24px);
+}
+
+/* Filter bar */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rh-space-md, 8px);
+  align-items: center;
+}
+
+/* Stats summary row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--rh-space-lg, 16px);
+}
+
+/* Sidebar card stack */
+.sidebar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rh-space-xl, 24px);
+  position: sticky;
+  inset-block-start: var(--rh-space-xl, 24px);
+  align-self: start;
+}
+
+@media (max-width: 767px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar-stack {
+    position: static;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-grid {
+    padding: var(--rh-space-lg, 16px);
+  }
+}
+
+/* Route transition indicator (SvelteKit has no per-route loading.tsx). */
+.route-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  z-index: 1000;
+  background: var(--rh-color-interactive-primary-default, #06c);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.route-progress.active {
+  opacity: 1;
+  transform: scaleX(0.8);
+  transition: transform 2s ease, opacity 0.2s ease;
+}

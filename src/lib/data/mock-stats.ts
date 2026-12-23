@@ -23,7 +23,7 @@ export const userProfile: UserProfile = {
   email: 'alex.johnson@example.com',
   role: 'Platform Administrator',
   joinDate: '2024-03-15',
-  apiKey: 'rh_live_sk_a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6',
+  apiKey: 'EXAMPLE-API-KEY', // notsecret
   preferences: {
     emailNotifications: true,
     smsNotifications: false,
